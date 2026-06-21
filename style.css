@@ -1,0 +1,517 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+:root{
+    --jaune : rgb(255, 208, 0);
+    --transparent : rgba(255, 208, 0, 0.74);
+}
+.btn{
+    margin: 25px 0 0;
+    padding: 10px 20px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    text-decoration: none;
+}
+.btn a{
+    color: white;
+    text-decoration: none;
+}
+/*debut header*/
+header{
+    /* background: rgba(0, 0, 0, 0.479) url(images/fond_head.png);
+    background-blend-mode: darken; */
+    background: url(images/fond_head.png);
+    background-size: cover;
+    background-position: 0 -100px;
+    width: 100%;
+    height:540px;
+}
+header .fond{
+    background: linear-gradient(to top,rgba(0, 0, 0, 0.11), rgba(0, 0, 0, 0.301));
+    /* background: radial-gradient(circle,rgba(0, 0, 0, 0.555), rgba(0, 0, 0, 0.829)); */
+    width: 100%;
+    height:100%;
+}
+header nav{
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+}
+header nav h1{
+    color: white;
+    font-size: 30px;
+}
+header .hero h1, header nav span{
+    color: var(--jaune);
+    font-size: 30px;
+}
+header nav h3{
+    color: white;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+header nav ul{
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+header nav ul li{
+    padding: 5px;
+    color: white;
+}
+header nav ul li a{
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+header nav ul li:hover{
+    border-radius: 20px;
+    background: var(--jaune);
+    color: #000;
+}
+header nav ul li:hover a{
+    color: #000;
+}
+header .hero{
+    text-align: center;
+    color: white;
+    width: 100%;
+    height:100%;
+    font-weight: bold;
+    position: relative;
+}
+header .hero h2{
+    font-size: 50px;
+    margin: 8px;
+}
+header .hero p{
+    font-size: 15px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    margin: 8px;
+}
+header .hero img{
+    width: 650px;
+    margin: auto;
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+header .hero .jiro {
+    position: relative;
+    bottom: -225px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+header .hero .car:hover .jiro {
+    opacity: 1;
+}
+header .hero .jiro .jiroLeft{
+    position: absolute;
+    left: 46%;
+    width: 60px;
+    height: 60px;
+    border-radius:50%;
+    background: radial-gradient(circle, var(--transparent) 0%, rgba(255,255,200,0) 70%);
+}
+header .hero .jiro .jiroRight{
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius:50%;
+    background: radial-gradient(circle, var(--transparent) 0%, rgba(255,255,200,0) 70%);
+    left: 69%;
+}
+/* fin header */
+/*book*/
+.book{
+    background: var(--jaune);
+    padding: 150px;
+    display: flex;
+    justify-content: space-between;
+    /* flex-wrap: wrap; */
+    gap: 100px;
+}
+.book .left h1, .book .left h2, .book .left button{
+    text-transform: uppercase;
+    line-height: 1.3;
+}
+.book .left{
+    width: 50%;
+}
+.book .left h1{
+    font-size: 25px;
+}
+.book .left h2{
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+.book .bookForm{
+    width: 350px;
+    background: white;
+}
+.book .bookForm h1{
+    background: rgb(0, 0, 0);
+    width: 100%;
+    color: white;
+   padding: 10px 20px;
+}
+.book .bookForm form{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 2%;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+.book .bookForm form input, .book .bookForm form select{
+    border: none;
+    outline: none;
+    border-bottom: 1px solid rgb(77, 77, 77);
+    appearance: none;
+    -moz-appearance: none;
+    -webkit-appearance: none;
+    padding: 5px 2px;
+}
+.book .bookForm form input{
+    width: 48%;
+    margin: 10px 0;
+}
+.book .bookForm form select{
+    width: 100%;
+}
+.book .bookForm form button[type="submit"]{
+    font-weight: bold;
+    width: 100%;
+}
+.tarifs{
+    padding: 50px 150px;
+    text-align: center;
+}
+.tarifs .parentCart{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+}
+.tarifs .parentCart:hover .cart:nth-child(2){
+    background-color: rgb(233, 233, 233);
+}
+.tarifs .parentCart:hover .cart:not(:hover) .btn, .tarifs .parentCart:hover .cart:nth-child(2):hover .btn{
+    background: var(--jaune);
+}
+.tarifs .parentCart:hover .cart:not(:hover) a, .tarifs .parentCart:hover .cart:nth-child(2):hover a{
+    color: black;
+}
+.tarifs .parentCart:hover .cart:not(:hover) .icon, .tarifs .parentCart:hover .cart:nth-child(2):hover .icon{
+    opacity: 0;
+}
+.tarifs .parentCart:hover .cart:not(:hover) h4, .tarifs .parentCart:hover .cart:nth-child(2):hover h4{
+    color: var(--jaune);
+}
+.tarifs .parentCart .cart{
+    background: rgb(233, 233, 233);
+    padding: 50px 20px 20px;
+    position: relative;
+    transition: .3s;
+}
+.tarifs .parentCart .cart:hover{
+    background: var(--jaune);
+}
+.tarifs .parentCart .cart:hover .btn{
+    background: black;
+}
+.tarifs .parentCart .cart:hover a{
+    color: rgb(255, 255, 255);
+}
+.tarifs .parentCart .cart:hover h4{
+    color: rgb(0, 0, 0);
+}
+.tarifs h2{
+    font-size: 35px;
+    margin-bottom: 80px;
+}
+.tarifs h3{
+    margin: 20px;
+    font-size: 20px;
+}
+.tarifs h4{
+    margin: 20px 0 0;
+    font-size: 25px;
+    color: var(--jaune);
+}
+.tarifs .parentCart .cart img{
+    width: 200px;
+    position: absolute;
+    left: 5vw;
+    top: -50px;
+}
+.tarifs .parentCart .cart button{
+    background: var(--jaune);
+}
+.tarifs .parentCart .cart button a{
+    color: #000000;
+    font-weight: 800;
+}
+.tarifs .parentCart .cart .icon{
+    opacity: 0;
+}
+.tarifs .parentCart .cart .icon .triangle{
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-left: 55px solid transparent;
+    border-bottom: 55px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.tarifs .parentCart .cart:hover .icon{
+    opacity: 1;
+}
+.tarifs .parentCart .cart .icon .svg{
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+.tarifs .parentCart .cart:nth-child(2){
+    background: var(--jaune);
+}
+.tarifs .parentCart .cart:nth-child(2) .icon{
+    opacity: 1;
+}
+
+.tarifs .parentCart .cart:nth-child(2) h4{
+    color: black;
+}
+.tarifs .parentCart .cart:nth-child(2) button{
+    background: black;
+}
+.tarifs .parentCart .cart:nth-child(2) button a{
+    color: white;
+}
+.tarifs .parentCart .cart:nth-child(2) .icon{
+    display: block;
+}
+/*fin tarifs*/
+/*best*/
+.best{
+    background-image: url(images/perso.png);
+    background-size: cover;
+}
+.best .content{
+    background-color: #000000be;
+    padding: 50px 150px;
+    color: white;
+}
+.best .content .grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px;
+    margin: 50px 0;
+}
+.best .content .flex{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.best .content .flex .icon{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--jaune);
+}
+.best .content h1{
+    color: var(--jaune);
+    font-size: 25px;
+    text-align: center;
+}
+.best .content h2{
+    text-align: center;
+    font-size: 30px;
+}
+.best .content h3{
+    color: var(--jaune);
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+.best .content button{
+    background: var(--jaune);
+    color: #000000;
+    font-weight: bold;
+    display: block;
+    margin: auto;
+}
+.servies{
+    padding: 50px 150px 0;
+    text-align: center;
+}
+.servies h1{
+    color: var(--jaune);
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+.servies h2{
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+.servies h3{
+    font-size: 20px;
+    margin: 15px 0;
+}
+.servies .content{
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    text-align: left;
+}
+.servies .content .left{
+    width: 40%;
+}
+.servies .content .left button{
+    border-radius: 30px;
+}
+.servies .content .left button a{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    text-align: left;
+}
+.servies .content .left .contentBtn{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+.servies .content .left .contentBtn span{
+    font-size: 10px;
+}
+.servies .content .right{
+    width: 40%;
+}
+.servies .content .right img{
+    height: 100%;
+}
+.testimonials{
+    background-image: url(images/bg.png);
+    background-size: cover;
+    color: white;
+    padding: 50px 150px;
+}
+.testimonials h1{
+    text-align: center;
+    color: var(--jaune);
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+.testimonials h2{
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+.testimonials h3{
+    color: var(--jaune);
+}
+.testimonials .parentTestimonials{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 5%;
+}
+.testimonials .parentTestimonials img{
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+.testimonials .parentTestimonials .enfantT{
+    background: #000000;
+    border-radius: 30px;
+    padding: 40px 40px 0;
+    width: 50%;
+}
+.testimonials .parentTestimonials .enfantT .flex{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 10px;
+}
+/*fin de testimonials*/
+/*contact*/
+.contact{
+    width: 100%;
+    background: var(--jaune);
+    text-align: center;
+    padding: 50px 150px;
+}
+.contact h1{
+    font-size: 20px;
+}
+.contact h2{
+    font-size: 50px;
+}
+/*fin de contact*/
+/*footer*/
+footer{
+    background: #000;
+    color: white;
+    padding: 50px 150px;
+}
+footer a{
+    text-decoration: none;
+    color: var(--jaune);
+}
+footer .parentFooter{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 50px;
+}
+footer .parentFooter h1{
+    color: var(--jaune);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 3px solid var(--jaune);
+}
+footer .parentFooter p{
+    text-align: left;
+}
+footer .parentFooter .reseau{
+    display: flex;
+    gap: 15px;
+}
+footer .flex{
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+footer .android, footer .ios{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    width: 70%;
+    margin: 10px 0;
+}
+footer .flex p{
+    margin: 10px 0;
+}
+footer p{
+    text-align: center;
+    margin: 35px 0;
+}
